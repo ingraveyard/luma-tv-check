@@ -1,0 +1,31 @@
+name: Publish Luma TV Check 1.1
+on:
+  push:
+    branches: [publish-v1.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ingraveyard/luma-tv-check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed APK
+        run: |
+          set -euo pipefail
+          sed -i 's/\r$//' SHA256SUMS
+          echo "2ae97558bf6b03cafa0796e5bb42025e438de1812ba6bb3d19464cf7b9c4c475  Luma-TV-Check-1.1.apk" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+      - name: Publish release
+        run: |
+          gh release create v1.1 --repo "$GH_REPO" Luma-TV-Check-1.1.apk SHA256SUMS screenshots/home.png --target cbfd69d62f1e90152bc5cbf5afe6900f21fb78a4 --title "Luma TV Check 1.1" --notes "Маскот Luma появился только в главном меню. Пакет и подпись сохранены. Установите APK поверх версии 1.0.
+
+          ![Главный экран](https://raw.githubusercontent.com/ingraveyard/luma-tv-check/v1.1/screenshots/home.png)
+
+          Проверены обновление с 1.0, запуск, D-pad, OK и Назад на эмуляторе обычного Android 17 API 37 в авиарежиме. Снимки 9 заливок и 4 шаблонов побайтно совпали с версией 1.0. Реальный ТВ, Android TV и звучание физических каналов не проверялись.
+
+          SHA-256: 2ae97558bf6b03cafa0796e5bb42025e438de1812ba6bb3d19464cf7b9c4c475"
