@@ -87,7 +87,12 @@ public class Main extends Activity {
     class Panel extends View {
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
         int white=Color.WHITE,muted=0xffc7c3df,lilac=0xffd0adff;
-        Panel(){super(Main.this);}
+        final Bitmap mascot;
+        Panel(){
+            super(Main.this);
+            int id=getResources().getIdentifier("luma","drawable",getPackageName());
+            mascot=BitmapFactory.decodeResource(getResources(),id);
+        }
         void label(Canvas c,String s,float x,float y,float sz,int color,boolean bold){
             p.setTypeface(bold?Typeface.DEFAULT_BOLD:Typeface.DEFAULT);
             p.setTextSize(sz);
@@ -129,7 +134,11 @@ public class Main extends Activity {
             c.drawRect(0,0,1280,720,p);p.setShader(null);
             for(int i=0;i<3;i++){p.setColor(0xaaaf78ff);c.drawOval(80+i*11,55+i*5,99+i*11,94-i*5,p);}
             label(c,"Luma  /  TV Check",139,84,26,white,true);
-            label(c,"v 1.0",1120,84,22,lilac,false);
+            label(c,"v 1.1",page==0?948:1120,84,22,lilac,false);
+            if(page==0 && mascot!=null){
+                p.setFilterBitmap(true);
+                c.drawBitmap(mascot,null,new Rect(1044,50,1196,202),p);
+            }
             label(c,page==0?"Проверка телевизора":titles[page-1],80,185,52,white,true);
             String foot="←  →   Выбор        OK   Открыть        Назад   Выход";
             if(page==0){

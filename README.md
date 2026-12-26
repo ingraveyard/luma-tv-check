@@ -1,10 +1,10 @@
-# Luma TV Check 1.0 Beta
+# Luma TV Check 1.1
 
 **Android TV screen and stereo diagnostics** · An offline dead pixel test, display uniformity check, color bars, gradients, checkerboard, left/right stereo test and device information. Navigate with your TV remote. No ads or network permissions.
 
-**Android TV 8+** · **21 КБ** · **Без рекламы и сети**
+**Android TV 8+** · **78 КБ** · **Без рекламы и сети**
 
-[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.0/Luma-TV-Check-1.0.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.0)
+[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.1/Luma-TV-Check-1.1.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.1)
 
 За несколько минут проверьте заливки экрана, плавность градиентов и расположение стереоканалов. Для управления достаточно стрелок, OK и кнопки «Назад».
 
@@ -16,9 +16,13 @@
 | --- | --- | --- |
 | ![Полосы](screenshots/bars.png) | ![Градиент](screenshots/spectrum.png) | ![Сетка](screenshots/grid.png) |
 
+## Что нового
+
+В главном меню появилась Luma. В заливках, шаблонах, стереотесте и сведениях об устройстве маскот скрыт. Установите 1.1 поверх версии 1.0 без удаления приложения.
+
 ## Установка
 
-1. Сравните результат Get-FileHash .\Luma-TV-Check-1.0.apk -Algorithm SHA256 со строкой в SHA256SUMS.
+1. Сравните результат Get-FileHash .\Luma-TV-Check-1.1.apk -Algorithm SHA256 со строкой в SHA256SUMS.
 2. Скопируйте APK на USB-накопитель и откройте на ТВ через файловый менеджер. Если необходимо, разрешите ему установку из этого источника и после установки отключите разрешение. Альтернатива — установка APK через atvTools на сопряжённом устройстве.
 3. Откройте Luma TV Check из приложений. Приложение не заменяет HOME. Нет рекламы, разрешений, сетевых запросов или служб.
 
@@ -38,6 +42,8 @@
 Windows, PowerShell 7, JDK 25 (JAVA_HOME или JBR Android Studio), Android SDK Platform android-37.0 и Build Tools 36.0.0 (ANDROID_HOME или стандартный путь). Выполните ./build.ps1 из папки проекта. Сборка без зависимостей из сети создаёт APK и SHA256SUMS. Ключ находится вне проекта в %USERPROFILE%/AppData/Local/LumaTVCheckSigning. Пароль защищён Windows DPAPI текущего пользователя. Сохраните защищённую резервную копию для обновлений. На другом ПК новый ключ не позволит обновить установленную сборку поверх оригинальной.
 
 ## Проверка версии
+
+Версия 1.1 установлена поверх 1.0 с сохранением пакета и сертификата. Скриншоты всех девяти заливок и четырёх шаблонов совпали побайтно с эталонами версии 1.0.
 
 Протестировано на эмуляторе обычного Android 17 API 37, 1280 × 720, авиарежим. Проверены установка через ADB, запуск Main с категорией LEANBACK_LAUNCHER, D-pad, OK, Назад, девять заливок, четыре шаблона, старт AudioTrack для L/R и данные системы. Физические динамики, Android TV, Android 8, USB и atvTools на ТВ не проверялись.
 
