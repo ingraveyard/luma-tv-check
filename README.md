@@ -4,7 +4,7 @@
 
 **Android TV 8+** · **21 КБ** · **Без рекламы и сети**
 
-[Скачать подписанный APK](https://github.com/watanabe9714-ux/luma-tv-check/releases/download/v1.0/Luma-TV-Check-1.0.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/watanabe9714-ux/luma-tv-check/releases/tag/v1.0)
+[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.0/Luma-TV-Check-1.0.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.0)
 
 За несколько минут проверьте заливки экрана, плавность градиентов и расположение стереоканалов. Для управления достаточно стрелок, OK и кнопки «Назад».
 
