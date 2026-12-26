@@ -11,15 +11,20 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: watanabe9714-ux/luma-tv-check
     steps:
-      - name: Verify signed APK and publish beta
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed APK
         run: |
           set -euo pipefail
           apk=Luma-TV-Check-1.0.apk
-          gh api "repos/$GH_REPO/contents/$apk?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "$apk"
-          gh api "repos/$GH_REPO/contents/SHA256SUMS?ref=1b6d0229af0ebda61b0335db0e17d0ceb797f1c5" -H "Accept: application/vnd.github.raw+json" > SHA256SUMS
+          sed -i 's/\r$//' SHA256SUMS
           echo "dcea7c7db7026582d51d2856b13cf95d29ba796a10afb8181df9eb269e3cae91  $apk" | sha256sum -c -
           sha256sum -c SHA256SUMS
-          gh release create v1.0 "$apk" SHA256SUMS --target 1b6d0229af0ebda61b0335db0e17d0ceb797f1c5 --prerelease --title "Luma TV Check 1.0 Beta" --notes "Офлайн-проверка экрана и стерео для Android TV 8+. Установка через USB или atvTools. Перед проверкой звука уменьшите громкость.
+      - name: Create GitHub prerelease
+        run: |
+          apk=Luma-TV-Check-1.0.apk
+          gh release create v1.0 --repo "$GH_REPO" "$apk" SHA256SUMS --target 1b6d0229af0ebda61b0335db0e17d0ceb797f1c5 --prerelease --title "Luma TV Check 1.0 Beta" --notes "Офлайн-проверка экрана и стерео для Android TV 8+. Установка через USB или atvTools. Перед проверкой звука уменьшите громкость.
 
           На эмуляторе обычного Android 17 API 37 в авиарежиме проверены установка, запуск, D-pad, OK, Назад, 9 заливок, 4 шаблона, запуск AudioTrack для L/R и системные данные. На реальном ТВ и Android TV не тестировалось. Физическое разделение каналов не проверено. Нативный вывод 4K не гарантируется.
 
