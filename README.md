@@ -1,5 +1,7 @@
 # Luma TV Check 1.0 Beta
 
+**Android TV screen and stereo diagnostics** · An offline dead pixel test, display uniformity check, color bars, gradients, checkerboard, left/right stereo test and device information. Navigate with your TV remote. No ads or network permissions.
+
 **Android TV 8+** · **21 КБ** · **Без рекламы и сети**
 
 [Скачать подписанный APK](https://github.com/watanabe9714-ux/luma-tv-check/releases/download/v1.0/Luma-TV-Check-1.0.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/watanabe9714-ux/luma-tv-check/releases/tag/v1.0)
