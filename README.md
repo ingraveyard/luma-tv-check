@@ -1,60 +1,45 @@
-# Luma TV Check 1.1.1
+# Luma TV Check 1.2.0
 
-## Ссылки Luma / Luma links · 1.1.1
+**Диагностика экрана и стереозвука Android TV · Android TV 8+ · Бесплатно · Без рекламы**
 
-**RU** · После раздела «Система» нажмите → и OK. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.2.0/Luma-TV-Check-1.2.0.apk) · [SHA-256](SHA256SUMS) · [Релизы](https://github.com/ingraveyard/luma-tv-check/releases)
 
-**EN** · Move right from System and press OK. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+![Главное меню / Home](screenshots/home.png)
 
-![Ссылки / Links](screenshots/links.png)
-
-**Android TV screen and stereo diagnostics** · An offline dead pixel test, display uniformity check, color bars, gradients, checkerboard, left/right stereo test and device information. Navigate with your TV remote. No ads or network permissions.
-
-**Android TV 8+** · **Без рекламы и сети**
-
-[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.1.1/Luma-TV-Check-1.1.1.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.1.1)
-
-За несколько минут проверьте заливки экрана, плавность градиентов и расположение стереоканалов. Для управления достаточно стрелок, OK и кнопки «Назад».
-
-Офлайн-проверка экрана и звука с пульта. Для устройств Android TV с Android 8.0+ (API 26). Системы VIDAA и Tizen не поддерживаются.
-
-![Главное меню](screenshots/home.png)
-
-| Цветные полосы | Градиент | Шахматка |
+| Поддержка HDR / HDR support | Движение / Motion | Ссылки / Links |
 | --- | --- | --- |
-| ![Полосы](screenshots/bars.png) | ![Градиент](screenshots/spectrum.png) | ![Сетка](screenshots/grid.png) |
+| ![HDR](screenshots/hdr.png) | ![Motion](screenshots/motion2.png) | ![Links](screenshots/links.png) |
 
-## Что нового
+## RU · Возможности
 
-В главном меню появилась Luma. В заливках, шаблонах, стереотесте и сведениях об устройстве маскот скрыт. Установите 1.1.1 поверх версии 1.1 без удаления приложения.
+- **Заливки**: 9 полноэкранных цветов и оттенков для визуальной проверки пикселей.
+- **Шаблоны**: горизонтальный и вертикальный градиент серого, цветной градиент, детализация тёмных и светлых оттенков, цветные полосы и шахматка.
+- **Подсветка**: 9 полноэкранных уровней серого от 0 до 255 без надписей; проверка пятен, полос, засветов и равномерности. Оценивайте в привычном режиме изображения.
+- **HDR / SDR**: форматы HDR, которые сообщает Android, и две визуальные шкалы деталей в тенях и светах (SDR, значения 0–255). Это не настоящий HDR-сигнал, не измерение яркости или цветового охвата и не подтверждение исправности HDR.
+- **Движение**: движущийся контрастный объект с тремя скоростями, визуальная оценка рывков, смазывания и шлейфов. Не измеряет частоту кадров, герцы или задержку.
+- **Стерео**: тихий сигнал 440 Гц длительностью 0,5 с отдельно в левый и правый каналы. Сначала уменьшите громкость.
+- **Система**: модель, Android, CPU ABI, режим дисплея, область приложения, доступная и общая память/хранилище.
+- **Ссылки Luma**: [GitHub](https://github.com/ingraveyard), [Boosty](https://boosty.to/ingraveyard), QR-код [TikTok](https://www.tiktok.com/@luma.by.ingraveyard). QR уменьшен с сохранением целочисленного размера модулей. Для ссылок нужен внешний браузер.
 
-## Установка
+Офлайн-приложение без рекламы, аккаунтов и сетевых разрешений. Это визуальные проверки, а не автоматическое обнаружение дефектов или калибровка. Android может масштабировать область приложения; нативные 4K, конкретная частота кадров и HDR-вывод не гарантируются.
 
-1. Сравните результат Get-FileHash .\Luma-TV-Check-1.1.1.apk -Algorithm SHA256 со строкой в SHA256SUMS.
-2. Скопируйте APK на USB-накопитель и откройте на ТВ через файловый менеджер. Если необходимо, разрешите ему установку из этого источника и после установки отключите разрешение. Альтернатива — установка APK через atvTools на сопряжённом устройстве.
-3. Откройте Luma TV Check из приложений. Приложение не заменяет HOME. Нет рекламы, разрешений, сетевых запросов или служб.
+### Установка и управление
 
-## Проверка
+1. Сверьте SHA-256 APK с файлом SHA256SUMS.
+2. Установите APK через USB/файловый менеджер или atvTools/ADB. Если разрешение установки из неизвестного источника понадобилось, после установки отключите его.
+3. Откройте Luma TV Check из меню приложений. Приложение не заменяет HOME. Android TV 8.0+ (API 26). Системы VIDAA и Tizen не поддерживаются.
+4. Стрелки выбирают пункт меню, OK открывает. В тестах стрелки/OK меняют шаблон, скорость или уровень; Назад возвращает в меню. В стерео стрелки выбирают канал, OK запускает/останавливает сигнал. Назад из меню завершает приложение.
 
-Стрелки выбирают раздел, OK открывает. Назад возвращает в меню, повторное нажатие закрывает приложение.
+Версия 1.2.0 использует существующую подпись и рассчитана на обновление 1.1.1 без удаления. По сообщению владельца текущие сборки 1.1.1 проверены на реальном телевизоре и работают. Новые проверки версии 1.2.0 требуют отдельной проверки на физическом ТВ. В Android 17 API 37 эмуляторе (область приложения 1280 × 720) проверены установка 1.1.1 и обновление до 1.2.0, навигация, выбранные поля равномерности и градиенты, шкалы SDR, перемещение тестового объекта и первый переключатель скорости, открытие экрана стерео и системной информации, декодирование QR TikTok с фактического скриншота.
 
-- Заливки. Листайте стрелками или OK. Красный, зелёный, синий, белый, чёрный и серые 5, 25, 50, 75 %. Осмотрите экран вблизи, затем оцените равномерность тёмных полей с обычного расстояния. Не оставляйте статичные изображения надолго.
-- Шаблоны. Оцените плавность переходов на двух градиентах, различимость цветных полос и геометрию шахматки.
-- Стерео. Уменьшите громкость. Стрелками выберите L или R. OK запускает одиночный сигнал 440 Гц на 0,5 с с плавными краями и пиком около −28 dBFS. Повторное OK останавливает его. Системная громкость не меняется. Режим моно и обработка звука телевизором могут смешивать каналы.
-- Система. Режим сообщает Android, область приложения указана отдельно. ОЗУ и раздел данных показаны в GiB (2³⁰ байт), доступно и всего. Раздел данных может занимать только часть накопителя.
+## EN · Features
 
-Это визуальная проверка. Нет автоматического обнаружения дефектов, оценки HDR, измерения яркости или калибровки. Масштабирование Android и ТВ влияет на изображение. Нативный вывод 4K не гарантируется.
+**Offline Android TV display and stereo diagnostics.** Nine full-screen colors, horizontal/vertical grayscale and color gradients, shadow/highlight gradients, color bars and checkerboard; nine backlight uniformity fields (0–255); Android-reported HDR formats plus SDR shadow/highlight steps; three-speed moving contrast target; left/right 440 Hz stereo tone; device and display information.
 
-## Сборка
+The HDR section does **not** produce or verify an HDR signal, measure luminance or color gamut. The motion test is visual, not a refresh-rate, FPS or input-lag measurement. Android may scale the app surface; native 4K and refresh rates are not guaranteed. No ads, accounts or network permissions.
 
-Windows, PowerShell 7, JDK 25 (JAVA_HOME или JBR Android Studio), Android SDK Platform android-37.0 и Build Tools 36.0.0 (ANDROID_HOME или стандартный путь). Выполните ./build.ps1 из папки проекта. Сборка без зависимостей из сети создаёт APK и SHA256SUMS. Ключ находится вне проекта в %USERPROFILE%/AppData/Local/LumaTVCheckSigning. Пароль защищён Windows DPAPI текущего пользователя. Сохраните защищённую резервную копию для обновлений. На другом ПК новый ключ не позволит обновить установленную сборку поверх оригинальной.
+Install the signed APK via USB/file manager or atvTools/ADB; compare its SHA-256 with SHA256SUMS. Android TV 8.0+ (API 26); no VIDAA/Tizen support. Navigate with the TV remote: arrows and OK, Back returns to the menu, Back from home exits. Reduce volume before the stereo tone. On the Links tile use GitHub/Boosty or scan TikTok QR; an external browser is needed for web links. The owner confirmed 1.1.1 worked on a physical TV; newly added 1.2.0 tests still require physical TV validation. Android 17 API 37 emulator QA (1280 × 720 app surface) verified upgrade from 1.1.1, navigation, selected uniform fields and gradients, SDR steps, changing target position and speed selection, stereo/system pages, and TikTok QR decoding from an actual screenshot.
 
-## Проверка версии 1.1 (архив)
+## Build / Сборка
 
-Версия 1.1 установлена поверх 1.0 с сохранением пакета и сертификата. Скриншоты всех девяти заливок и четырёх шаблонов совпали побайтно с эталонами версии 1.0.
-
-Протестировано на эмуляторе обычного Android 17 API 37, 1280 × 720, авиарежим. Проверены установка через ADB, запуск Main с категорией LEANBACK_LAUNCHER, D-pad, OK, Назад, девять заливок, четыре шаблона, старт AudioTrack для L/R и данные системы. Физические динамики, Android TV, Android 8, USB и atvTools на ТВ не проверялись.
-
-![Стерео](screenshots/stereo.png)
-![Система на эмуляторе](screenshots/system.png)
-
+Windows PowerShell, JDK (JAVA_HOME or Android Studio JBR), Android SDK platform android-37.0 and Build Tools 36.0.0 (ANDROID_HOME or default SDK directory). Run ./build.ps1. The build reuses the established signing key stored outside the project in %USERPROFILE%/AppData/Local/LumaTVCheckSigning. Password protection uses Windows DPAPI for the current user. Keep a secure backup of the signing key; releases signed with a different certificate cannot update the official installation.

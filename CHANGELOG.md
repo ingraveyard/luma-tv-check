@@ -1,16 +1,21 @@
-# История изменений
+# Changelog / История изменений
 
-## Luma TV Check 1.1.1
+## 1.2.0
 
-**RU** · После раздела «Система» нажмите → и OK. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+- RU: отдельная равномерность подсветки (9 полей), дополнительные градиенты (вертикальный, тени и света), сведения Android о форматах HDR и две визуальные шкалы SDR, тест движения с тремя скоростями.
+- RU: обновлённое меню с 8 пунктами, компактный QR TikTok с целочисленными модулями.
+- EN: dedicated backlight uniformity, more gradients, Android-reported HDR format support and SDR shadow/highlight steps, visual motion test with three speeds.
+- EN: refreshed eight-tile navigation, smaller integer-module TikTok QR.
+- HDR и движение — визуальные проверки, не инструментальные измерения. / No actual HDR signal or instrumented motion measurement.
 
-**EN** · Move right from System and press OK. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+## 1.1.1
+
+- Ссылки GitHub, Boosty и TikTok QR. / GitHub, Boosty and TikTok QR links.
 
 ## 1.1
 
-- Маскот Luma добавлен только на главный экран. Для приложения подготовлена уменьшенная копия размером 176 × 176 пикселей.
-- Пакет и подпись сохранены для обновления поверх 1.0. Управление и диагностические изображения остались прежними.
+- Маскот Luma только на главном экране, изменения размеров и подписи. / Luma mascot on home only, improved artwork/layout.
 
 ## 1.0
 
-Первый выпуск для Android TV. Девять заливок, два градиента, полосы, шахматка, раздельный запуск L и R, системные данные и управление с пульта.
+- Первоначальная версия: заливки, градиенты, цветные полосы, шахматка, стерео, данные Android. / Initial diagnostic patterns, stereo and Android system information.
