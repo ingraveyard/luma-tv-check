@@ -33,7 +33,7 @@ try {
   keytool -genkeypair -alias luma -keyalg RSA -keysize 3072 -validity 12000 -dname "CN=Luma TV Check" -keystore $key -storetype PKCS12 -storepass:env LUMA_SIGN
   Check-Result
  }
- $apk='Luma-TV-Check-1.1.apk'
+ $apk='Luma-TV-Check-1.1.1.apk'
  apksigner.bat sign --ks $key --ks-pass env:LUMA_SIGN --out $apk build/aligned.apk
  Check-Result
  apksigner.bat verify --verbose --print-certs $apk

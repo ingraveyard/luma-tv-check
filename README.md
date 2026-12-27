@@ -1,10 +1,18 @@
-# Luma TV Check 1.1
+# Luma TV Check 1.1.1
+
+## Ссылки Luma / Luma links · 1.1.1
+
+**RU** · После раздела «Система» нажмите → и OK. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+
+**EN** · Move right from System and press OK. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+
+![Ссылки / Links](screenshots/links.png)
 
 **Android TV screen and stereo diagnostics** · An offline dead pixel test, display uniformity check, color bars, gradients, checkerboard, left/right stereo test and device information. Navigate with your TV remote. No ads or network permissions.
 
-**Android TV 8+** · **78 КБ** · **Без рекламы и сети**
+**Android TV 8+** · **Без рекламы и сети**
 
-[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.1/Luma-TV-Check-1.1.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.1)
+[Скачать подписанный APK](https://github.com/ingraveyard/luma-tv-check/releases/download/v1.1.1/Luma-TV-Check-1.1.1.apk) · [SHA-256](SHA256SUMS) · [Описание выпуска](https://github.com/ingraveyard/luma-tv-check/releases/tag/v1.1.1)
 
 За несколько минут проверьте заливки экрана, плавность градиентов и расположение стереоканалов. Для управления достаточно стрелок, OK и кнопки «Назад».
 
@@ -18,11 +26,11 @@
 
 ## Что нового
 
-В главном меню появилась Luma. В заливках, шаблонах, стереотесте и сведениях об устройстве маскот скрыт. Установите 1.1 поверх версии 1.0 без удаления приложения.
+В главном меню появилась Luma. В заливках, шаблонах, стереотесте и сведениях об устройстве маскот скрыт. Установите 1.1.1 поверх версии 1.1 без удаления приложения.
 
 ## Установка
 
-1. Сравните результат Get-FileHash .\Luma-TV-Check-1.1.apk -Algorithm SHA256 со строкой в SHA256SUMS.
+1. Сравните результат Get-FileHash .\Luma-TV-Check-1.1.1.apk -Algorithm SHA256 со строкой в SHA256SUMS.
 2. Скопируйте APK на USB-накопитель и откройте на ТВ через файловый менеджер. Если необходимо, разрешите ему установку из этого источника и после установки отключите разрешение. Альтернатива — установка APK через atvTools на сопряжённом устройстве.
 3. Откройте Luma TV Check из приложений. Приложение не заменяет HOME. Нет рекламы, разрешений, сетевых запросов или служб.
 
@@ -41,7 +49,7 @@
 
 Windows, PowerShell 7, JDK 25 (JAVA_HOME или JBR Android Studio), Android SDK Platform android-37.0 и Build Tools 36.0.0 (ANDROID_HOME или стандартный путь). Выполните ./build.ps1 из папки проекта. Сборка без зависимостей из сети создаёт APK и SHA256SUMS. Ключ находится вне проекта в %USERPROFILE%/AppData/Local/LumaTVCheckSigning. Пароль защищён Windows DPAPI текущего пользователя. Сохраните защищённую резервную копию для обновлений. На другом ПК новый ключ не позволит обновить установленную сборку поверх оригинальной.
 
-## Проверка версии
+## Проверка версии 1.1 (архив)
 
 Версия 1.1 установлена поверх 1.0 с сохранением пакета и сертификата. Скриншоты всех девяти заливок и четырёх шаблонов совпали побайтно с эталонами версии 1.0.
 
