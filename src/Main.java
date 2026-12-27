@@ -18,6 +18,44 @@ public class Main extends Activity {
         Color.MAGENTA,Color.RED,Color.BLUE,Color.BLACK};
     final String[] titles={"Заливки","Шаблоны","Стерео","Система"};
     final String[] hints={"9 цветов и оттенков","Градиенты и сетка","Левый и правый","Данные Android"};
+
+    void links(){
+        android.widget.LinearLayout box=new android.widget.LinearLayout(this);
+        box.setOrientation(1);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setBackgroundColor(0xff211638);
+        int pad=getResources().getDisplayMetrics().heightPixels/50;
+        box.setPadding(pad,pad,pad,pad);
+        android.widget.ImageView qr=new android.widget.ImageView(this);
+        qr.setImageResource(getResources().getIdentifier("profile","drawable",getPackageName()));
+        qr.setContentDescription("TikTok @luma.by.ingraveyard");
+        int size=getResources().getDisplayMetrics().heightPixels/3;
+        box.addView(qr,size,size);
+        android.widget.TextView caption=new android.widget.TextView(this);
+        caption.setText("TikTok · закрытый профиль");
+        caption.setTextColor(Color.WHITE);
+        caption.setGravity(Gravity.CENTER);
+        caption.setTextSize(18);
+        caption.setPadding(0,pad/2,0,pad/2);
+        box.addView(caption,-1,-2);
+        AlertDialog dialog=new AlertDialog.Builder(this).setView(box).create();
+        for(final String url:new String[]{"https://github.com/ingraveyard","https://boosty.to/ingraveyard"}){
+            android.widget.Button button=new android.widget.Button(this);
+            button.setText(url.substring(8));
+            button.setAllCaps(false);
+            button.setTextSize(18);
+            button.setTextColor(Color.WHITE);
+            button.setBackgroundTintList(new android.content.res.ColorStateList(
+                new int[][]{{android.R.attr.state_focused},{}},new int[]{0xff7840d4,0xff473567}));
+            button.setOnClickListener(new View.OnClickListener(){ public void onClick(View v){
+                try {startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url)));}
+                catch(RuntimeException ex){android.widget.Toast.makeText(Main.this,"Нет браузера · "+url,1).show();}
+            }});
+            box.addView(button,-1,-2);
+        }
+        dialog.show();
+        box.getChildAt(2).requestFocus();
+    }
     void immersive(){
         getWindow().getDecorView().setSystemUiVisibility(5894);
     }
@@ -71,8 +109,9 @@ public class Main extends Activity {
         if(!ok&&d==0)return super.onKeyDown(k,e);
         if(e.getRepeatCount()!=0)return true;
         if(page==0){
+            if(ok && tab==4){links();return true;}
             if(ok){page=tab+1;index=0;error="";}
-            else tab=(tab+d+4)%4;
+            else tab=(tab+d+5)%5;
         }else if(page<=2){
             int count=page==1?solids.length:4;
             index=(index+count+(ok?1:d))%count;
@@ -134,7 +173,7 @@ public class Main extends Activity {
             c.drawRect(0,0,1280,720,p);p.setShader(null);
             for(int i=0;i<3;i++){p.setColor(0xaaaf78ff);c.drawOval(80+i*11,55+i*5,99+i*11,94-i*5,p);}
             label(c,"Luma  /  TV Check",139,84,26,white,true);
-            label(c,"v 1.1",page==0?948:1120,84,22,lilac,false);
+            label(c,"v 1.1.1",page==0?948:1120,84,22,lilac,false);
             if(page==0 && mascot!=null){
                 p.setFilterBitmap(true);
                 c.drawBitmap(mascot,null,new Rect(1044,50,1196,202),p);
@@ -157,7 +196,7 @@ public class Main extends Activity {
                 label(c,new String[]{"В тесте меняйте цвет стрелками или OK. Назад вернёт в меню.",
                     "Два градиента, цветные полосы и шахматка. Листайте стрелками или OK.",
                     "Сначала уменьшите громкость. Звук запускается отдельно.",
-                    "Режим дисплея и область отрисовки могут отличаться."}[tab],80,573,23,muted,false);
+                    "Режим дисплея и область отрисовки могут отличаться.","GitHub, Boosty и профиль TikTok"}[tab],80,573,23,muted,false);
             }else if(page==3){
                 label(c,"Уменьшите громкость перед запуском. Один сигнал длится 0,5 с.",80,242,25,muted,false);
                 for(int i=0;i<2;i++){
@@ -182,6 +221,10 @@ public class Main extends Activity {
                     label(c,values[i],480,254+i*54,25,white,true);
                 }
                 foot="OK  /  Назад   Меню";
+            }
+            if(page==0){
+                card(c,940,604,256,68,tab==4);
+                label(c,"Ссылки Luma",982,646,24,white,true);
             }
             label(c,foot,80,655,24,lilac,true);
         }
